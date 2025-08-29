@@ -1,0 +1,74 @@
+﻿@page
+@model ABC_RetailStorageApp.Pages.Storage.CustomersModel
+@{
+    ViewData["Title"] = "Customers";
+}
+<div class="container mt-4">
+    <h2 class="mb-4">Customers (Azure Table)</h2>
+
+    <!-- Add Customer Form -->
+    <form method="post" class="row g-3 mb-4">
+        <div class="col-md-3">
+            <input asp-for="FirstName" class="form-control" placeholder="First Name" />
+        </div>
+        <div class="col-md-3">
+            <input asp-for="LastName" class="form-control" placeholder="Last Name" />
+        </div>
+        <div class="col-md-4">
+            <input asp-for="Email" type="email" class="form-control" placeholder="Email" />
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" asp-page-handler="Add" class="btn btn-primary">
+                Add Customer
+            </button>
+        </div>
+    </form>
+
+    <!-- Customers Table -->
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Partition Key</th>
+                    <th>Row Key</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Customers != null && Model.Customers.Any())
+                {
+                    foreach (var c in Model.Customers)
+                    {
+                        <tr>
+                            <td>@c.FirstName @c.LastName</td>
+                            <td>@c.Email</td>
+                            <td>@c.PartitionKey</td>
+                            <td>@c.RowKey</td>
+                            <td>
+                                <form method="post" class="d-inline">
+                                    <input type="hidden" name="partitionKey" value="@c.PartitionKey" />
+                                    <input type="hidden" name="rowKey" value="@c.RowKey" />
+                                    <button type="submit" asp-page-handler="Delete"
+                                            class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Are you sure you want to delete this customer?');">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">
+                            No customers found.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

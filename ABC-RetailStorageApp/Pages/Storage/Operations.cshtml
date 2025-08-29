@@ -1,0 +1,79 @@
+﻿@page
+@model ABC_RetailStorageApp.Pages.Storage.OperationsModel
+@{
+    ViewData["Title"] = "Operations";
+}
+
+<h2>Operations (Queues + File Logs)</h2>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h4>Orders Queue</h4>
+        <form method="post" class="mb-2">
+            <input asp-for="OrderMessage" class="form-control mb-2" />
+            <button type="submit" asp-page-handler="SendOrder" class="btn btn-primary">Send Order</button>
+        </form>
+        <ul class="list-group">
+            @if (Model.PeekOrders != null && Model.PeekOrders.Any())
+            {
+                foreach (var msg in Model.PeekOrders)
+                {
+                    <li class="list-group-item">@msg</li>
+                }
+            }
+            else
+            {
+                <li class="list-group-item text-muted">No orders in queue.</li>
+            }
+        </ul>
+    </div>
+
+    <div class="col-md-6">
+        <h4>Inventory Queue</h4>
+        <form method="post" class="mb-2">
+            <input asp-for="InventoryMessage" class="form-control mb-2" />
+            <button type="submit" asp-page-handler="SendInventory" class="btn btn-success">Send Inventory</button>
+        </form>
+        <ul class="list-group">
+            @if (Model.PeekInventory != null && Model.PeekInventory.Any())
+            {
+                foreach (var msg in Model.PeekInventory)
+                {
+                    <li class="list-group-item">@msg</li>
+                }
+            }
+            else
+            {
+                <li class="list-group-item text-muted">No inventory messages in queue.</li>
+            }
+        </ul>
+    </div>
+</div>
+
+<h4>File Logs (applogs)</h4>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Log Entry</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Logs.Any())
+            {
+                foreach (var log in Model.Logs)
+                {
+                    <tr><td>@log</td></tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td class="text-muted">No logs found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+</div>

@@ -1,0 +1,49 @@
+﻿@page
+@{
+    ViewData["Title"] = "ABC Retail Store";
+}
+
+<h1 class="text-center mb-5">ABC Retail Store</h1>
+
+<div class="container">
+    <div class="row justify-content-center g-4">
+        <!-- Customers Card -->
+        <div class="col-md-4 col-lg-3">
+            <a asp-page="/Storage/Customers" class="text-decoration-none text-dark">
+                <div class="card text-center shadow-lg border-0 rounded-4 h-100">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Customers</h5>
+                        <p class="card-text text-muted">Manage customer information.</p>
+                        <span class="stretched-link"></span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Products Card -->
+        <div class="col-md-4 col-lg-3">
+            <a asp-page="/Storage/Products" class="text-decoration-none text-dark">
+                <div class="card text-center shadow-lg border-0 rounded-4 h-100">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Products</h5>
+                        <p class="card-text text-muted">View and manage products.</p>
+                        <span class="stretched-link"></span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Operations Card -->
+        <div class="col-md-4 col-lg-3">
+            <a asp-page="/Storage/Operations" class="text-decoration-none text-dark">
+                <div class="card text-center shadow-lg border-0 rounded-4 h-100">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Operations</h5>
+                        <p class="card-text text-muted">View and manage products.</p>
+                        <span class="stretched-link"></span>
+                    </div>
+                </div>
+            </a>
+        </div>
+     </div>
+</div>

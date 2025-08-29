@@ -1,0 +1,124 @@
+# --- Visual Studio / .NET ---
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# MonoDevelop
+*.userprefs
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+[Tt]est[Rr]esults/
+[Aa]rtifacts/
+[Dd]ebug*/
+[Rr]elease*/
+[Bb]uild/
+[Bb]uild[Ll]og.*
+[xX]64/
+[xX]86/
+[Aa][Rr][Mm]/
+
+# Visual Studio cache/options
+.vs/
+.vscode/
+
+# Rider / JetBrains
+.idea/
+*.DotSettings.user
+
+# IIS Express
+.vs/config/applicationhost.config
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+project.lock.json
+project.assets.json
+
+# MSBuild log
+msbuild.log
+msbuild.err
+msbuild.wrn
+
+# ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# NCrunch
+*.ncrunch*
+.*crunch*.local.xml
+
+# Azure publish settings
+PublishScripts/
+*.Publish.xml
+*.pubxml.user
+*.azurePubxml
+csx/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Node / Frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-store/
+
+# Env files (do not commit secrets)
+*.env
+*.env.*
+
+# Logs
+*.log
+
+# Coverage
+coverage/
+*.coverage
+*.coveragexml
+TestResult.xml
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Editor / swap
+*.swp
+*.swo
+
+# Local history
+.localhistory/
+
+# TFS
+$tf/
+
+# Publish / dist outputs
+publish/
+[pP]ublish/
+wwwroot/dist/
+/dist/
+/out/
+
+# SQLite / local DBs
+*.db
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Rider caches
+.gradle/
+
+# VS C++ database
+*.VC.db
+*.VC.VC.opendb
+
+# Temporary files
+~$*
